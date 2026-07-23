@@ -8,17 +8,24 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 
 import org.firstinspires.ftc.teamcode.Subsystems.Drivebase;
+import org.firstinspires.ftc.teamcode.Subsystems.Robot;
 
 @TeleOp(name = "mainTeleop")
 public class MainTeleop extends LinearOpMode {
-    private Drivebase drivebase;
-
     @Override
     public void runOpMode() {
-        drivebase = new Drivebase(hardwareMap);
+        Robot robot = new Robot(hardwareMap);
         waitForStart();
         while (opModeIsActive()) {
-            drivebase.controlWheelsUpdate(gamepad1);
+            robot.update(gamepad1);
+        }
+        while(drivebase.runStraight()) {
+            //do other things
+        }
+        boolean doingPath = false;
+        while(doingPath) {
+            doingPath = drivebase.runStraight();
+            //do other things
         }
     }
 }

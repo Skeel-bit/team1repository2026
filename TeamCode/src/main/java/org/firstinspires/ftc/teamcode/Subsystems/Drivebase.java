@@ -40,8 +40,39 @@ public class Drivebase {
         backRightMotor.setPower(backRightPower);
     }
 
+    public void resetEncoders() {
+        frontLeftMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+    }
+    public void motorSetPower(double power) {
+        this.frontLeftMotor.setPower(power);
+        this.frontRightMotor.setPower(power);
+        this.backLeftMotor.setPower(power);
+        this.backRightMotor.setPower(power);
+    }
 
-
-
-
+    private final double TICKS_PER_CENTIMER = 350;
+    public double ticksToCentimeters(double ticks) {
+        return ticks/TICKS_PER_CENTIMER;
+    }
+    private boolean isRunning = false;
+    private double travelledDistance;
+    public boolean runStraight(double goalDistance, double motorPower) {
+        travelledDistance = Math.abs(ticksToCentimeters(frontLeftMotor.getCurrentPosition()));
+        if (!isRunning) {
+            resetEncoders();
+            isRunning = true;
+            motorSetPower(motorPower);
+            return true;
+        }
+        if (travelledDistance < Math.abs(goalDistance)) {
+            return true;
+        }
+        if (travelledDistance >= Math.abs(goalDistance)) {
+            motorSetPower(0);
+            isRunning = false;
+            return false;
+        }
+        return false;
+    }
 }
