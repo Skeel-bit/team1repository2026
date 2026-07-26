@@ -44,33 +44,77 @@ public class Drivebase {
         frontLeftMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
-    public void motorSetPower(double power) {
-        this.frontLeftMotor.setPower(power);
-        this.frontRightMotor.setPower(power);
-        this.backLeftMotor.setPower(power);
-        this.backRightMotor.setPower(power);
+
+    public void motorSetPower(double flPower, double frPower, double blPower, double brPower) {
+        this.frontLeftMotor.setPower(flPower);
+        this.frontRightMotor.setPower(frPower);
+        this.backLeftMotor.setPower(blPower);
+        this.backRightMotor.setPower(brPower);
+    }
+
+    public void motorAllSetPower(double power) {
+        motorSetPower(power, power, power, power);
     }
 
     private final double TICKS_PER_CENTIMER = 350;
     public double ticksToCentimeters(double ticks) {
         return ticks/TICKS_PER_CENTIMER;
     }
-    private boolean isRunning = false;
-    private double travelledDistance;
+    private boolean isRunning1 = false;
     public boolean runStraight(double goalDistance, double motorPower) {
-        travelledDistance = Math.abs(ticksToCentimeters(frontLeftMotor.getCurrentPosition()));
-        if (!isRunning) {
+        double travelledDistance = Math.abs(ticksToCentimeters(frontLeftMotor.getCurrentPosition()));
+        if (!isRunning1) {
+            isRunning1 = true;
             resetEncoders();
-            isRunning = true;
-            motorSetPower(motorPower);
+            motorAllSetPower(motorPower);
             return true;
         }
         if (travelledDistance < Math.abs(goalDistance)) {
             return true;
         }
         if (travelledDistance >= Math.abs(goalDistance)) {
-            motorSetPower(0);
-            isRunning = false;
+            motorAllSetPower(0);
+            isRunning1 = false;
+            return false;
+        }
+        return false;
+    }
+
+    private boolean isRunning2 = false;
+    public boolean strafeRight(double goalDistance, double rightMotorPower) {
+        double travelledDistance = Math.abs(ticksToCentimeters(frontLeftMotor.getCurrentPosition()));
+        if (!isRunning2) {
+            isRunning2 = true;
+            resetEncoders();
+            motorSetPower(rightMotorPower, -rightMotorPower, -rightMotorPower, rightMotorPower);
+            return true;
+        }
+        if (travelledDistance < Math.abs(goalDistance)) {
+            return true;
+        }
+        if (travelledDistance >= Math.abs(goalDistance)) {
+            isRunning2 = false;
+            motorAllSetPower(0);
+            return false;
+        }
+        return false;
+    }
+
+    private boolean isRunning3 = false;
+    public boolean rotateClockwise(double goalDistance, double clockwiseMotorPower) {
+        double travelledDistance = Math.abs(ticksToCentimeters(frontLeftMotor.getCurrentPosition()));
+        if (!isRunning3) {
+            isRunning3 = true;
+            resetEncoders();
+            motorSetPower(clockwiseMotorPower, -clockwiseMotorPower, clockwiseMotorPower, -clockwiseMotorPower);
+            return true;
+        }
+        if (travelledDistance < Math.abs(goalDistance)) {
+            return true;
+        }
+        if (travelledDistance >= Math.abs(goalDistance)) {
+            isRunning3 = false;
+            motorAllSetPower(0);
             return false;
         }
         return false;
