@@ -19,13 +19,5 @@ public class MainTeleop extends LinearOpMode {
         while (opModeIsActive()) {
             robot.update(gamepad1);
         }
-        while(drivebase.runStraight()) {
-            //do other things
-        }
-        boolean doingPath = false;
-        while(doingPath) {
-            doingPath = drivebase.runStraight();
-            //do other things
-        }
     }
 }
