@@ -56,9 +56,13 @@ public class Drivebase {
         motorSetPower(power, power, power, power);
     }
 
-    private final double TICKS_PER_CENTIMER = 350;
+    public void motorAllStop() {
+        motorAllSetPower(0);
+    }
+
+    private final double TICKS_PER_CENTIMETER = 350;
     public double ticksToCentimeters(double ticks) {
-        return ticks/TICKS_PER_CENTIMER;
+        return ticks/ TICKS_PER_CENTIMETER;
     }
     private boolean isRunning1 = false;
     public boolean runStraight(double goalDistance, double motorPower) {
