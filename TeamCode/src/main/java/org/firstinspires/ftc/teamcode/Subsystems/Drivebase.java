@@ -11,12 +11,13 @@ public class Drivebase {
     private DcMotor backLeftMotor;
     private DcMotor backRightMotor;
     public Drivebase(HardwareMap hardwareMap) {
-        this.frontLeftMotor = hardwareMap.get(DcMotor.class, "frontleft");
-        this.frontRightMotor = hardwareMap.get(DcMotor.class, "frontright");
-        this.backLeftMotor = hardwareMap.get(DcMotor.class, "backleft");
-        this.backRightMotor = hardwareMap.get(DcMotor.class, "backright");
+        this.frontLeftMotor = hardwareMap.get(DcMotor.class, "front_left");
+        this.frontRightMotor = hardwareMap.get(DcMotor.class, "front_right");
+        this.backLeftMotor = hardwareMap.get(DcMotor.class, "back_left");
+        this.backRightMotor = hardwareMap.get(DcMotor.class, "back_right");
 
-        this.frontRightMotor.setDirection(DcMotorSimple.Direction.REVERSE); // double check if these are correct motors
+        this.frontRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        this.frontLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);// double check if these are correct motors
         this.backLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE); // same here
     }
 
@@ -60,7 +61,7 @@ public class Drivebase {
         motorAllSetPower(0);
     }
 
-    private final double TICKS_PER_CENTIMETER = 350;
+    private final double TICKS_PER_CENTIMETER = 3651/283;
     public double ticksToCentimeters(double ticks) {
         return ticks/ TICKS_PER_CENTIMETER;
     }
